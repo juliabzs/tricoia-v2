@@ -1,6 +1,6 @@
 import { Icon } from "./Icons";
 
-const LINKS = [["auditor", "Auditor"], ["sentinela", "Sentinela"], ["radar", "Radar & Jogo"], ["familia", "Família"], ["ecossistema", "Ecossistema"]];
+const LINKS = [["auditor", "Auditor"], ["sentinela", "Sentinela"], ["radar", "Radar"], ["familia", "Família"], ["ecossistema", "Ecossistema"]];
 const THEMES = [["dark", "Escuro", "moon"], ["light", "Claro", "sun"], ["senior", "Sênior", "eye"]];
 
 export default function Navbar({ theme, setTheme }) {
