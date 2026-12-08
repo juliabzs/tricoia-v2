@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand2: var(--brand2);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+}
+
+:root, [data-theme="dark"] {
+  --bg:#08080b; --card:#12121a; --fg:#f4f4f8; --muted:#a0a0b8; --line:#2a2a40;
+  --brand:#818cf8; --brand2:#a78bfa; --ok:#34d399; --bad:#f87171; --warn:#fbbf24; --on-brand:#08080b;
+}
+[data-theme="light"] {
+  --bg:#f8fafc; --card:#ffffff; --fg:#0f172a; --muted:#475569; --line:#cbd5e1;
+  --brand:#4f46e5; --brand2:#7c3aed; --ok:#047857; --bad:#dc2626; --warn:#b45309; --on-brand:#ffffff;
+}
+[data-theme="senior"] {
+  --bg:#ffffff; --card:#ffffff; --fg:#000000; --muted:#1f2937; --line:#111827;
+  --brand:#3730a3; --brand2:#4c1d95; --ok:#166534; --bad:#b91c1c; --warn:#92400e; --on-brand:#ffffff;
+}
+html { scroll-behavior: smooth; }
+html[data-theme="senior"] { font-size: 20px; }
+body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+section[id] { scroll-margin-top: 7.5rem; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-card p-5 sm:p-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50; background: var(--brand); color: var(--on-brand); }
+  .btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+  .input { @apply w-full rounded-xl border border-line bg-bg px-4 py-2.5 text-fg outline-none placeholder:text-muted focus:ring-2 focus:ring-brand; }
+}
+[data-theme="senior"] .btn, [data-theme="senior"] .input { min-height: 3.25rem; font-size: 1.05rem; }
+[data-theme="senior"] .btn-ghost, [data-theme="senior"] .card { border-width: 2px; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
